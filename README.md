@@ -1,29 +1,79 @@
-# AEGIS MVP 2.0
+# AEGIS – Web Application Security Assessment Platform
 
-Prototipo académico para evaluación preventiva de aplicaciones web en laboratorios propios o con autorización expresa.
+**Plataforma de diagnóstico preventivo de seguridad para aplicaciones web.**
 
-## Requisitos
-- Node.js LTS (18.18+ recomendado; Node 20 LTS recomendado).
-- MongoDB local o MongoDB Atlas.
-- Nmap instalado en el equipo donde se ejecuta el backend (solo si se habilitará el escaneo).
-- OWASP ZAP para generar el informe JSON que se importará.
+AEGIS es un proyecto orientado a la evaluación preventiva de seguridad en aplicaciones web, cuyo propósito es facilitar la identificación de riesgos, la organización de hallazgos técnicos y la generación de recomendaciones para fortalecer la seguridad de los sistemas evaluados.
 
-## Instalación
-1. En `server/`, copia `.env.example` como `.env`.
-2. Configura `MONGODB_URI` con tu conexión existente. No compartas el `.env`.
-3. Instala dependencias desde la raíz: `npm install`, `npm --prefix server install` y `npm --prefix client install`.
-4. Ejecuta `npm run dev`.
-5. Abre `http://127.0.0.1:5173`. API: `http://127.0.0.1:4000/api/health`.
+El proyecto busca centralizar el proceso de evaluación mediante una interfaz web y una arquitectura fullstack que permita gestionar los resultados de las pruebas de seguridad.
 
-## Herramientas
-- **Nmap:** desactivado por defecto. Para activarlo, instala Nmap, define `SCAN_ENABLED=true` y configura `ALLOWED_TARGETS=127.0.0.1,localhost` en `server/.env`. Añade solo hosts/IP de laboratorio controlados por ti. Reinicia el backend. El escaneo usa TCP connect, puertos limitados, sin NSE y con timeout.
-- **Comprobación HTTP:** realiza una petición HEAD al objetivo registrado y autorizado; registra código de respuesta y presencia/ausencia de seis encabezados de seguridad. La ausencia es una observación preliminar, no una vulnerabilidad confirmada.
-- **OWASP ZAP:** ejecuta ZAP de forma manual en el laboratorio y exporta un informe JSON tradicional. En Laboratorio, selecciona la evaluación y usa “Importar informe ZAP”. AEGIS importa alertas, severidad, instancias/evidencia y recomendación.
+## Objetivo
 
-## Seguridad y alcance
-La API valida el host contra `ALLOWED_TARGETS` y exige confirmación de autorización al registrar la evaluación. No expongas el backend a Internet. No se ejecutan pruebas activas de ZAP desde AEGIS: se importa un informe que hayas generado en el laboratorio. Nmap reporta puertos/servicios observados; no confirma por sí solo vulnerabilidades.
+Desarrollar una plataforma que facilite el diagnóstico de seguridad de aplicaciones web, permitiendo identificar posibles vulnerabilidades, priorizar riesgos y realizar seguimiento de las medidas correctivas.
 
-## Limitaciones conocidas
-- La comprobación HTTP usa método HEAD; algunos servidores no responden igual a GET. Verifica manualmente antes de concluir.
-- El importador está orientado al formato JSON tradicional de ZAP (`site[].alerts[]`).
-- El retest comparativo formal y la autenticación multiusuario quedan fuera de esta versión del MVP.
+## Funcionalidades y enfoque
+
+- Evaluación preventiva de aplicaciones web.
+- Reconocimiento de servicios y puertos.
+- Revisión de cabeceras HTTP.
+- Análisis de seguridad mediante herramientas especializadas.
+- Organización y clasificación de hallazgos.
+- Priorización de riesgos.
+- Generación de recomendaciones.
+- Verificación de correcciones mediante nuevas evaluaciones.
+
+## Metodología
+
+AEGIS se estructura en cuatro etapas:
+
+1. **Detectar:** identificar posibles riesgos y debilidades de seguridad.
+2. **Priorizar:** clasificar los hallazgos según su impacto y nivel de riesgo.
+3. **Recomendar:** proponer medidas correctivas y controles de seguridad.
+4. **Verificar:** comprobar la aplicación de las correcciones mediante nuevas pruebas.
+
+## Tecnologías
+
+### Frontend
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+
+### Backend
+- Node.js
+- Express
+
+### Base de datos
+- MongoDB
+
+### Herramientas de seguridad
+- Kali Linux
+- Nmap
+- cURL
+- OWASP ZAP
+
+## Arquitectura general
+
+AEGIS contempla una arquitectura cliente-servidor:
+
+- La interfaz web permite gestionar las evaluaciones y visualizar los resultados.
+- El backend administra las solicitudes y la lógica de procesamiento.
+- MongoDB permite almacenar información de evaluaciones, hallazgos y evidencias.
+- Las herramientas de seguridad permiten realizar pruebas técnicas en entornos autorizados.
+
+## Entorno de pruebas
+
+El proyecto está orientado a laboratorios controlados y aplicaciones propias o cuyo análisis haya sido expresamente autorizado.
+
+## Estado del proyecto
+
+AEGIS se encuentra en etapa de desarrollo e integración. Su arquitectura, enfoque metodológico y herramientas principales están definidos, mientras se continúa trabajando en la integración de sus componentes y funcionalidades.
+
+## Autor
+
+**Freddy Saldivia**
+
+Proyecto de desarrollo y ciberseguridad.
+
+## Aviso de uso
+
+AEGIS está destinado exclusivamente a actividades educativas, investigación y evaluaciones de seguridad autorizadas. El uso de la plataforma debe respetar la legislación vigente y los permisos correspondientes sobre los sistemas evaluados.
