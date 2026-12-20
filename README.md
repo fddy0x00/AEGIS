@@ -71,6 +71,8 @@ AEGIS se encuentra en etapa de desarrollo e integración. Su arquitectura, enfoq
 ## Autor
 
 **Freddy Saldivia**
+**Johannes Mardones**
+**Darling Ulloa**
 
 Proyecto de desarrollo y ciberseguridad.
 
